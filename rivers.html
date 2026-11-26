@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="At what river flow do Majuli, Lakhimpur and Dhemaji flood? Seven river gauges compared with every Sentinel-1 satellite pass since 2017. Not an official warning.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="River flow and floods: Majuli, Lakhimpur, Dhemaji">
+  <meta property="og:description" content="At what river flow do Majuli, Lakhimpur and Dhemaji flood? Seven river gauges compared with every Sentinel-1 satellite pass since 2017. Not an official warning.">
+  <meta name="theme-color" content="#1c5cab">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>River Flow and Floods</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>River flow and floods: Majuli · Lakhimpur · Dhemaji</h1>
+      <p id="built" class="muted">Loading…</p>
+    </div>
+    <nav class="pages"><a href="./">My place</a> · <a href="outlook.html">7-day outlook</a> · <a href="atlas.html">Flood history</a> · <strong>River flow</strong></nav>
+  </header>
+
+  <div class="banner" role="note">
+    <strong>History, not a warning.</strong> River flow here is a computer model's estimate, not a
+    gauge reading. For current levels and warnings follow
+    <a href="https://asdma.assam.gov.in" target="_blank" rel="noopener">ASDMA</a> and
+    <a href="https://ffs.india-water.gov.in" target="_blank" rel="noopener">CWC</a>.
+  </div>
+
+  <main class="rivers">
+    <div class="gauges" id="gauges" role="tablist" aria-label="River gauge"></div>
+
+    <section class="card headline" id="headline" aria-live="polite"></section>
+
+    <section class="card">
+      <h2>How often the satellites saw flooding, at each river flow</h2>
+      <p class="muted" id="bandsNote"></p>
+      <div class="bands" id="bands"></div>
+    </section>
+
+    <section class="card">
+      <h2>Every satellite pass</h2>
+      <p class="muted" id="scatterNote"></p>
+      <div class="chart scatter" id="scatter"></div>
+    </section>
+
+    <section class="card">
+      <h2>All seven gauges</h2>
+      <p class="muted">The flow at which flooding was seen. Pick a row to look at that gauge.</p>
+      <div class="tablewrap"><table class="rtab" id="gaugeTable"></table></div>
+      <p class="muted small">These rivers rise together in the monsoon, so every gauge describes the
+        same floods. They are not separate causes: a flooded village is flooded by the whole system.</p>
+    </section>
+
+    <section class="card">
+      <h2>The biggest floods the satellites saw</h2>
+      <div class="tablewrap"><table class="rtab" id="floodTable"></table></div>
+    </section>
+
+    <section class="card" id="cwc"></section>
+
+    <details class="card about">
+      <summary>Where this comes from and its limits</summary>
+      <p><strong>River flow</strong> is GloFAS v4 (Copernicus Emergency Management Service), a
+        computer model of river discharge, as a daily average at the gauge's location. It is not
+        CWC's measured water level, and the model can be off, most of all for the smaller rivers.</p>
+      <p><strong>Flooding</strong> is what Sentinel-1 radar saw on its passes (every 6 to 12 days)
+        over Majuli, Lakhimpur and Dhemaji: a pass counts as seeing flooding when at least 20 km² of
+        land was under water somewhere in the area. A flood that rose and fell between passes is
+        missed, and passes that imaged only part of the area are left out.</p>
+      <p><strong>The numbers</strong> come from a fitted curve through all the passes: the flow at which
+        flooding was seen on 1 pass in 10 (first signs), 1 in 2 (usual start) and 9 in 10 (nearly
+        always). They describe the whole area together. Where flooding starts for your own village
+        depends on its height and distance from the river: see <a href="./">My place</a>.</p>
+      <p><strong>Coverage:</strong> all of Majuli, almost all of Lakhimpur and about a fifth of Dhemaji
+        district. The flow record ends on <span id="flowUntil"></span>, so later passes are not used.</p>
+      <p class="muted">Data: GloFAS v4 (Copernicus EMS), OPERA RTC-S1 (NASA/ASF), warning, danger and
+        highest flood levels as published by the Central Water Commission on its flood-forecasting site.</p>
+    </details>
+  </main>
+
+  <footer class="site-foot">Questions, ideas or interested in this project? Contact <a href="mailto:priyanuj.bx5@gmail.com">priyanuj.bx5@gmail.com</a></footer>
+
+  <script src="common.js"></script>
+  <script src="rivers.js"></script>
+</body>
+</html>
