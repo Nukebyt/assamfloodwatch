@@ -13,20 +13,18 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav class="tabs" aria-label="Pages">
+    <a class="tab" href="./"><span class="ico" aria-hidden="true">📍</span><span>My place</span></a>
+    <a class="tab" href="outlook.html"><span class="ico" aria-hidden="true">🌧️</span><span>7-day outlook</span></a>
+    <a class="tab" href="atlas.html"><span class="ico" aria-hidden="true">🗺️</span><span>Flood history</span></a>
+    <a class="tab" href="rivers.html" aria-current="page"><span class="ico" aria-hidden="true">🌊</span><span>River flow</span></a>
+  </nav>
   <header class="top">
     <div class="brand">
       <h1>River flow and floods: Majuli · Lakhimpur · Dhemaji</h1>
       <p id="built" class="muted">Loading…</p>
     </div>
-    <nav class="pages"><a href="./">My place</a> · <a href="outlook.html">7-day outlook</a> · <a href="atlas.html">Flood history</a> · <strong>River flow</strong></nav>
   </header>
-
-  <div class="banner" role="note">
-    <strong>History, not a warning.</strong> River flow here is a computer model's estimate, not a
-    gauge reading. For current levels and warnings follow
-    <a href="https://asdma.assam.gov.in" target="_blank" rel="noopener">ASDMA</a> and
-    <a href="https://ffs.india-water.gov.in" target="_blank" rel="noopener">CWC</a>.
-  </div>
 
   <main class="rivers">
     <div class="gauges" id="gauges" role="tablist" aria-label="River gauge"></div>
@@ -80,7 +78,12 @@
     </details>
   </main>
 
-  <footer class="site-foot">Questions, ideas or interested in this project? Contact <a href="mailto:priyanuj.bx5@gmail.com">priyanuj.bx5@gmail.com</a></footer>
+  <footer class="site-foot">
+    <p class="disclaimer">** History, not a warning. River flow here is a computer model's estimate, not a gauge reading. For current levels and warnings follow
+      <a href="https://asdma.assam.gov.in" target="_blank" rel="noopener">ASDMA</a> and
+      <a href="https://ffs.india-water.gov.in" target="_blank" rel="noopener">CWC</a>.</p>
+    <p>Questions, ideas or interested in this project? Contact <a href="mailto:priyanuj.bx5@gmail.com">priyanuj.bx5@gmail.com</a></p>
+  </footer>
 
   <script src="common.js"></script>
   <script src="rivers.js"></script>

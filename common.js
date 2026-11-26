@@ -69,11 +69,11 @@ const SITE = (() => {
     return new Response(s).arrayBuffer();
   }
 
-  // Keep ?aoi=… on the links between the three pages.
+  // Keep ?aoi=… on the page tabs.
   document.addEventListener("DOMContentLoaded", () => {
     const aoi = new URLSearchParams(location.search).get("aoi");
     if (!aoi) return;
-    document.querySelectorAll("nav.pages a").forEach((a) => {
+    document.querySelectorAll("nav.tabs a").forEach((a) => {
       const u = new URL(a.getAttribute("href"), location.href);
       u.searchParams.set("aoi", aoi);
       a.href = u.pathname + u.search;

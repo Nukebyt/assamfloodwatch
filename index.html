@@ -14,12 +14,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav class="tabs" aria-label="Pages">
+    <a class="tab" href="./" aria-current="page"><span class="ico" aria-hidden="true">📍</span><span>My place</span></a>
+    <a class="tab" href="outlook.html"><span class="ico" aria-hidden="true">🌧️</span><span>7-day outlook</span></a>
+    <a class="tab" href="atlas.html"><span class="ico" aria-hidden="true">🗺️</span><span>Flood history</span></a>
+    <a class="tab" href="rivers.html"><span class="ico" aria-hidden="true">🌊</span><span>River flow</span></a>
+  </nav>
   <header class="top">
     <div class="brand">
       <h1>Flood facts for your place</h1>
       <p id="built" class="muted">Majuli · Lakhimpur · Dhemaji — loading…</p>
     </div>
-    <nav class="pages"><strong>My place</strong> · <a href="outlook.html">7-day outlook</a> · <a href="atlas.html">Flood history</a> · <a href="rivers.html">River flow</a></nav>
     <form id="search" class="search" autocomplete="off">
       <input id="q" type="search" list="placelist" aria-label="Village, coordinates or Google Maps link"
              placeholder="Village, “27.05, 94.10” or a Google Maps link">
@@ -28,13 +33,6 @@
       <button type="button" id="locate" title="Use my location" aria-label="Use my location">◎</button>
     </form>
   </header>
-
-  <div class="banner" role="note">
-    <strong>Not an official warning.</strong> History from Sentinel-1 radar and a river-flow
-    forecast, computed automatically. For warnings follow
-    <a href="https://asdma.assam.gov.in" target="_blank" rel="noopener">ASDMA</a> and
-    <a href="https://ffs.india-water.gov.in" target="_blank" rel="noopener">CWC</a>.
-  </div>
 
   <main class="layout">
     <section class="mapwrap">
@@ -65,7 +63,12 @@
     </aside>
   </main>
 
-  <footer class="site-foot">Questions, ideas or interested in this project? Contact <a href="mailto:priyanuj.bx5@gmail.com">priyanuj.bx5@gmail.com</a></footer>
+  <footer class="site-foot">
+    <p class="disclaimer">** Not an official warning. History from Sentinel-1 radar and a river-flow forecast, computed automatically. For warnings follow
+      <a href="https://asdma.assam.gov.in" target="_blank" rel="noopener">ASDMA</a> and
+      <a href="https://ffs.india-water.gov.in" target="_blank" rel="noopener">CWC</a>.</p>
+    <p>Questions, ideas or interested in this project? Contact <a href="mailto:priyanuj.bx5@gmail.com">priyanuj.bx5@gmail.com</a></p>
+  </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="common.js"></script>

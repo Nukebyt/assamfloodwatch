@@ -14,6 +14,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav class="tabs" aria-label="Pages">
+    <a class="tab" href="./"><span class="ico" aria-hidden="true">📍</span><span>My place</span></a>
+    <a class="tab" href="outlook.html" aria-current="page"><span class="ico" aria-hidden="true">🌧️</span><span>7-day outlook</span></a>
+    <a class="tab" href="atlas.html"><span class="ico" aria-hidden="true">🗺️</span><span>Flood history</span></a>
+    <a class="tab" href="rivers.html"><span class="ico" aria-hidden="true">🌊</span><span>River flow</span></a>
+  </nav>
   <header class="top">
     <div class="brand">
       <h1>Flood outlook: Majuli · Lakhimpur · Dhemaji</h1>
@@ -22,7 +28,6 @@
         <select id="scenario" aria-label="Forecast or past flood to show"></select>
       </label>
     </div>
-    <nav class="pages"><a href="./">My place</a> · <strong>7-day outlook</strong> · <a href="atlas.html">Flood history</a> · <a href="rivers.html">River flow</a></nav>
     <form id="search" class="search" autocomplete="off">
       <input id="q" type="search" aria-label="Place, coordinates or Google Maps link"
              placeholder="Village, “26.95, 94.17” or a Google Maps link">
@@ -31,12 +36,6 @@
     </form>
   </header>
 
-  <div class="banner" role="note">
-    <strong>Experimental.</strong> Computed automatically from river-flow forecasts and satellite
-    flood history. It is not an official warning: follow
-    <a href="https://asdma.assam.gov.in" target="_blank" rel="noopener">ASDMA</a> and
-    <a href="https://ffs.india-water.gov.in" target="_blank" rel="noopener">CWC</a>.
-  </div>
   <div id="stale" class="banner stale hidden" role="alert"></div>
 
   <main class="layout">
@@ -67,7 +66,12 @@
     </aside>
   </main>
 
-  <footer class="site-foot">Questions, ideas or interested in this project? Contact <a href="mailto:priyanuj.bx5@gmail.com">priyanuj.bx5@gmail.com</a></footer>
+  <footer class="site-foot">
+    <p class="disclaimer">** Experimental. Computed automatically from river-flow forecasts and satellite flood history. It is not an official warning: follow
+      <a href="https://asdma.assam.gov.in" target="_blank" rel="noopener">ASDMA</a> and
+      <a href="https://ffs.india-water.gov.in" target="_blank" rel="noopener">CWC</a>.</p>
+    <p>Questions, ideas or interested in this project? Contact <a href="mailto:priyanuj.bx5@gmail.com">priyanuj.bx5@gmail.com</a></p>
+  </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="common.js"></script>
