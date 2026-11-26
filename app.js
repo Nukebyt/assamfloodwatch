@@ -19,7 +19,7 @@ const LEVELS = [ // flood chance -> rating (icon + label, never colour alone)
   { max: 10, key: "low", label: "Low", icon: "✓" },
   { max: 30, key: "moderate", label: "Moderate", icon: "!" },
   { max: 60, key: "high", label: "High", icon: "▲" },
-  { max: 101, key: "veryhigh", label: "Very high", icon: "⚠" },
+  { max: 101, key: "veryhigh", label: "Very high", icon: "▲▲" },
 ];
 const NO_DATA = 255;
 const FLOOD_START = 10000; // m3/s at Neamatighat where SAR flood area takes off (findings.md §2)

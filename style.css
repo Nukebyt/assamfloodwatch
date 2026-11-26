@@ -1,36 +1,23 @@
+/* One light theme, in the manner of a government or university site: white cards on a pale grey-blue
+   page, navy for the top band and headings. The site does not follow the visitor's dark-mode setting. */
 :root {
   color-scheme: light;
-  --page: #f9f9f7;
-  --surface: #fcfcfb;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --muted: #898781;
-  --line: #e1e0d9;
-  --ring: rgba(11, 11, 11, 0.10);
-  --accent: #2a78d6;
+  --navy: #14305a;
+  --page: #f3f6fa;
+  --surface: #ffffff;
+  --ink: #16212e;
+  --ink-2: #435163;
+  --muted: #5f6e80;
+  --line: #d6dde6;
+  --ring: rgba(20, 48, 90, 0.14);
+  --accent: #1f5fa8;
   --bar: #2a78d6;
   /* flood chance, ordinal: 10-30, 30-50, 50-70, >=70 % */
   --c1: #86b6ef; --c2: #3987e5; --c3: #1c5cab; --c4: #0d366b;
   /* status (never colour alone: always with icon + label) */
-  --good: #0ca30c; --warning: #fab219; --serious: #ec835a; --critical: #d03b3b;
-  --on-warning: #0b0b0b;
+  --good: #0b7a2b; --warning: #fab219; --serious: #ec835a; --critical: #c93232;
+  --on-warning: #16212e;
   --banner: #fff4dc;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
-    --line: #2c2c2a; --ring: rgba(255, 255, 255, 0.10); --accent: #3987e5; --bar: #3987e5;
-    --c1: #184f95; --c2: #256abf; --c3: #3987e5; --c4: #86b6ef;
-    --banner: #2b2414;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
-  --line: #2c2c2a; --ring: rgba(255, 255, 255, 0.10); --accent: #3987e5; --bar: #3987e5;
-  --c1: #184f95; --c2: #256abf; --c3: #3987e5; --c4: #86b6ef;
-  --banner: #2b2414;
 }
 
 * { box-sizing: border-box; }
@@ -47,12 +34,12 @@ a { color: var(--accent); }
   display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
   padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface);
 }
-.brand h1 { margin: 0; font-size: 20px; }
+.brand h1 { margin: 0; font-size: 20px; color: var(--navy); }
 .brand p { margin: 0; font-size: 13px; }
 .search { display: flex; gap: 6px; flex: 1 1 280px; max-width: 560px; min-width: 0; }
 .search input {
   flex: 1; min-width: 0; padding: 8px 10px; font: inherit; color: var(--ink);
-  background: var(--page); border: 1px solid var(--line); border-radius: 8px;
+  background: #fff; border: 1px solid #b9c4d1; border-radius: 6px;
 }
 .search button {
   padding: 8px 12px; font: inherit; color: #fff; background: var(--accent);
@@ -69,10 +56,6 @@ a { color: var(--accent); }
 #map { flex: 1; min-height: 420px; background: var(--page); }
 .leaflet-image-layer { image-rendering: pixelated; }
 .basemap { filter: grayscale(1) contrast(0.9) brightness(1.05); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .basemap { filter: grayscale(1) invert(1) brightness(0.75) contrast(0.9); }
-}
-:root[data-theme="dark"] .basemap { filter: grayscale(1) invert(1) brightness(0.75) contrast(0.9); }
 
 .days { display: flex; gap: 6px; padding: 8px 16px; overflow-x: auto; border-top: 1px solid var(--line); background: var(--surface); }
 .days button {
@@ -87,7 +70,7 @@ a { color: var(--accent); }
 
 .panel { border-left: 1px solid var(--line); background: var(--page); padding: 12px; overflow-y: auto; max-height: calc(100vh - 215px); }
 .card { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); padding: 14px 16px; margin-bottom: 12px; }
-.card h2 { margin: 0 0 2px; font-size: 17px; }
+.card h2 { margin: 0 0 2px; font-size: 17px; color: var(--navy); }
 .card h3 { margin: 14px 0 6px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
 .card p { margin: 6px 0; }
 .about summary { cursor: pointer; font-weight: 600; }
@@ -142,22 +125,20 @@ table.daytab { width: 100%; border-collapse: collapse; font-size: 13px; margin-t
 .scenario { display: inline-flex; gap: 6px; align-items: center; margin-top: 4px; font-size: 13px; color: var(--ink-2); }
 .scenario select { max-width: 100%; padding: 4px 6px; font: inherit; color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 6px; }
 
-/* page tabs: four button-like pills in the top-left corner; the current page is filled */
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+/* page tabs: a navy band with four button-like tabs at the top left; the current page is white */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; background: var(--navy); }
 .tab {
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; font-size: 15px; font-weight: 600;
-  color: var(--ink); text-decoration: none; white-space: nowrap; background: var(--page);
-  border-radius: 999px; box-shadow: 0 0 0 1px var(--line);
-  transition: box-shadow 0.12s, transform 0.12s;
+  display: inline-flex; align-items: center; justify-content: center; padding: 9px 18px; font-size: 15px; font-weight: 600;
+  color: #fff; text-decoration: none; white-space: nowrap; background: rgba(255, 255, 255, 0.10);
+  border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.30);
+  transition: background 0.12s, box-shadow 0.12s;
 }
-.tab .ico { font-size: 18px; line-height: 1; }
-.tab:hover { box-shadow: 0 0 0 2px var(--accent); transform: translateY(-1px); }
-.tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.tab[aria-current="page"] { color: #fff; background: #1c5cab; box-shadow: none; cursor: default; transform: none; }
+.tab:hover { background: rgba(255, 255, 255, 0.22); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
+.tab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.tab[aria-current="page"] { color: var(--navy); background: #fff; box-shadow: none; cursor: default; }
 @media (max-width: 600px) {
   .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px 10px; }
-  .tab { flex-direction: column; gap: 2px; padding: 7px 2px 6px; font-size: 12px; line-height: 1.2; text-align: center; white-space: normal; border-radius: 12px; }
-  .tab .ico { font-size: 20px; }
+  .tab { min-height: 46px; padding: 6px 4px; font-size: 13px; line-height: 1.2; text-align: center; white-space: normal; }
 }
 .chart .bar.prov { fill: var(--bar); opacity: 0.45; }
 
