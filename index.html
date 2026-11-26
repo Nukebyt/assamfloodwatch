@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How often your village or field in Majuli, Lakhimpur or Dhemaji has flooded since 2017, in which months, how close the river has come, and the satellite passes that saw water there. Not an official warning.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flood facts for your place">
+  <meta property="og:description" content="How often your village or field in Majuli, Lakhimpur or Dhemaji has flooded since 2017, in which months, how close the river has come, and the satellite passes that saw water there. Not an official warning.">
+  <meta name="theme-color" content="#1c5cab">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Flood Facts for Your Place</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Flood facts for your place</h1>
+      <p id="built" class="muted">Majuli · Lakhimpur · Dhemaji — loading…</p>
+    </div>
+    <nav class="pages"><strong>My place</strong> · <a href="outlook.html">7-day outlook</a> · <a href="atlas.html">Flood history</a></nav>
+    <form id="search" class="search" autocomplete="off">
+      <input id="q" type="search" list="placelist" aria-label="Village, coordinates or Google Maps link"
+             placeholder="Village, “27.05, 94.10” or a Google Maps link">
+      <datalist id="placelist"></datalist>
+      <button type="submit">Search</button>
+      <button type="button" id="locate" title="Use my location" aria-label="Use my location">◎</button>
+    </form>
+  </header>
+
+  <div class="banner" role="note">
+    <strong>Not an official warning.</strong> History from Sentinel-1 radar and a river-flow
+    forecast, computed automatically. For warnings follow
+    <a href="https://asdma.assam.gov.in" target="_blank" rel="noopener">ASDMA</a> and
+    <a href="https://ffs.india-water.gov.in" target="_blank" rel="noopener">CWC</a>.
+  </div>
+
+  <main class="layout">
+    <section class="mapwrap">
+      <div id="map" aria-label="Map: tap your place"></div>
+      <div class="legend" id="legend" aria-label="Legend"></div>
+    </section>
+    <aside class="panel" id="panel" aria-live="polite">
+      <div id="detail" class="card">
+        <h2>Tap your village or field on the map</h2>
+        <p>Or search for it above. You will see how often it has flooded since 2017, in which
+          months, how close the river has come, what the river is doing now, and the satellite
+          passes that saw water there.</p>
+      </div>
+      <details class="card about">
+        <summary>Where this comes from and its limits</summary>
+        <p>Every Sentinel-1 radar pass since 2017 (a pass every 6–12 days) was turned into a flood
+          map at 30 m. A 240 m square counts as flooded on a pass when at least a quarter of it was
+          under water.</p>
+        <p><strong>Snapshots:</strong> floods that rose and fell between passes can be missed.
+          <strong>Open water only:</strong> water under crops, trees or between houses is under-shown;
+          rice fields flooded for planting can look like flood water.</p>
+        <p><strong>Coverage:</strong> all of Majuli, almost all of Lakhimpur, but only about a fifth of Dhemaji district (its southern part along the Brahmaputra); the rest of Dhemaji, including Jonai, is outside the satellite tracks and area used so far.</p>
+        <p><strong>River distance</strong> comes from the river's winter outline in the first and
+          latest winters.</p>
+        <p class="muted">Data: OPERA RTC-S1 (NASA/ASF), GloFAS v4 (Copernicus EMS, via Open-Meteo),
+          GHS-POP (JRC), geoBoundaries, map data © OpenStreetMap contributors, satellite photo: Sentinel-2 cloudless 2023 by EOX (CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data).</p>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="site-foot">Questions, ideas or interested in this project? Contact <a href="mailto:priyanuj.bx5@gmail.com">priyanuj.bx5@gmail.com</a></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="common.js"></script>
+  <script src="place.js"></script>
+</body>
+</html>

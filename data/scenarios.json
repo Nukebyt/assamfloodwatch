@@ -1,0 +1,32 @@
+[
+ {
+  "file": "scenarios/pilot_live.json",
+  "label": "Live: today's forecast",
+  "mode": "live",
+  "issued": "2026-11-15"
+ },
+ {
+  "file": "scenarios/pilot_2017-07-06_forecast.json",
+  "label": "July 2017 flood, as forecast on 6 Jul (3 days before the peak)",
+  "mode": "reforecast",
+  "issued": "2017-07-06"
+ },
+ {
+  "file": "scenarios/pilot_2020-07-08_forecast.json",
+  "label": "July 2020 flood, as forecast on 8 Jul (3 days before the peak)",
+  "mode": "reforecast",
+  "issued": "2020-07-08"
+ },
+ {
+  "file": "scenarios/pilot_2022-06-13_forecast.json",
+  "label": "June 2022 flood, as forecast on 13 Jun (4 days before the peak)",
+  "mode": "reforecast",
+  "issued": "2022-06-13"
+ },
+ {
+  "file": "scenarios/pilot_2024-06-27_replay.json",
+  "label": "July 2024 record flood, replay with observed river flows",
+  "mode": "replay",
+  "issued": "2024-06-27"
+ }
+]

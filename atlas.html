@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What Sentinel-1 radar saw in the 2017-2026 monsoons for each revenue circle of Majuli, Lakhimpur and Dhemaji: years flooded, worst year, people in often-flooded places, riverbank erosion.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flood history: Majuli, Lakhimpur, Dhemaji">
+  <meta property="og:description" content="What Sentinel-1 radar saw in the 2017-2026 monsoons for each revenue circle of Majuli, Lakhimpur and Dhemaji: years flooded, worst year, people in often-flooded places, riverbank erosion.">
+  <meta name="theme-color" content="#1c5cab">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Flood History</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Flood history: Majuli · Lakhimpur · Dhemaji</h1>
+      <p id="built" class="muted">Loading…</p>
+    </div>
+    <nav class="pages"><a href="./">My place</a> · <a href="outlook.html">7-day outlook</a> · <strong>Flood history</strong></nav>
+  </header>
+
+  <div class="banner" role="note">
+    <strong>History, not a warning.</strong> What Sentinel-1 radar saw on its passes since 2017.
+    For current warnings follow
+    <a href="https://asdma.assam.gov.in" target="_blank" rel="noopener">ASDMA</a> and
+    <a href="https://ffs.india-water.gov.in" target="_blank" rel="noopener">CWC</a>.
+  </div>
+
+  <main class="layout">
+    <section class="mapwrap">
+      <div id="map" aria-label="Map of how many years each place flooded"></div>
+      <div class="legend" id="legend" aria-label="Legend"></div>
+    </section>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <div id="detail" class="card hidden"></div>
+      <div id="overview" class="card"></div>
+      <details class="card about">
+        <summary>How this was made and its limits</summary>
+        <p>Every Sentinel-1 radar pass over Majuli, Lakhimpur and Dhemaji since 2017 (two orbits, a pass every
+          6–12 days) was turned into a flood map by comparing each 30 m spot with how it looks in
+          the dry season. A revenue circle counts as flooded on a pass when at least 1 km² of it
+          was under water.</p>
+        <p><strong>Snapshots, not a full record:</strong> a flood that rose and fell between
+          passes can be missed, so peaks may be higher than shown.</p>
+        <p><strong>Open water only:</strong> radar does not see water under standing crops,
+          trees or between buildings, so flooding there is under-shown. The reverse also
+          happens: rice fields flooded on purpose for transplanting (June–August) look like
+          flood water, so farmland may show a year or two of "flooding" that was planting.</p>
+        <p><strong>Moved channels are river, not flood:</strong> where the river has shifted and
+          holds water through the dry seasons before and after a monsoon, that water is counted
+          as river. The latest monsoon cannot be checked until the next dry season, so it is
+          marked provisional.</p>
+        <p><strong>Erosion</strong> compares the river's winter outline year to year. 2023–24 had
+          no usable winter images, so that change is a two-year step.</p>
+        <p><strong>Coverage:</strong> all of Majuli, almost all of Lakhimpur, but only about a fifth of Dhemaji district (its southern part along the Brahmaputra); the rest of Dhemaji, including Jonai, is outside the satellite tracks and area used so far.</p>
+        <p class="muted">Agreement with the Copernicus Global Flood Monitoring maps: median F1 0.79
+          on 11 flood events. Data: OPERA RTC-S1 (NASA/ASF), GloFAS v4 (Copernicus EMS),
+          GHS-POP (JRC), geoBoundaries, map data © OpenStreetMap contributors, satellite photo: Sentinel-2 cloudless 2023 by EOX (CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data).</p>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="site-foot">Questions, ideas or interested in this project? Contact <a href="mailto:priyanuj.bx5@gmail.com">priyanuj.bx5@gmail.com</a></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="common.js"></script>
+  <script src="atlas.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Experimental 7-day flood chance for Majuli, Lakhimpur and Dhemaji from river-flow forecasts and Sentinel-1 flood history, with past floods replayed. Not an official warning.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flood outlook: Majuli, Lakhimpur, Dhemaji">
+  <meta property="og:description" content="Experimental 7-day flood chance for Majuli, Lakhimpur and Dhemaji from river-flow forecasts and Sentinel-1 flood history, with past floods replayed. Not an official warning.">
+  <meta name="theme-color" content="#1c5cab">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Flood Outlook</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Flood outlook: Majuli · Lakhimpur · Dhemaji</h1>
+      <p id="issued" class="muted">Loading outlook…</p>
+      <label class="scenario hidden">Show:
+        <select id="scenario" aria-label="Forecast or past flood to show"></select>
+      </label>
+    </div>
+    <nav class="pages"><a href="./">My place</a> · <strong>7-day outlook</strong> · <a href="atlas.html">Flood history</a></nav>
+    <form id="search" class="search" autocomplete="off">
+      <input id="q" type="search" aria-label="Place, coordinates or Google Maps link"
+             placeholder="Village, “26.95, 94.17” or a Google Maps link">
+      <button type="submit">Search</button>
+      <button type="button" id="locate" title="Use my location" aria-label="Use my location">◎</button>
+    </form>
+  </header>
+
+  <div class="banner" role="note">
+    <strong>Experimental.</strong> Computed automatically from river-flow forecasts and satellite
+    flood history. It is not an official warning: follow
+    <a href="https://asdma.assam.gov.in" target="_blank" rel="noopener">ASDMA</a> and
+    <a href="https://ffs.india-water.gov.in" target="_blank" rel="noopener">CWC</a>.
+  </div>
+  <div id="stale" class="banner stale hidden" role="alert"></div>
+
+  <main class="layout">
+    <section class="mapwrap">
+      <div id="map" aria-label="Map of flood chance"></div>
+      <div class="days" id="days" role="tablist" aria-label="Forecast day"></div>
+      <div class="legend" id="legend" aria-label="Legend"></div>
+    </section>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <div id="detail" class="card hidden"></div>
+      <div id="overview" class="card"></div>
+      <details class="card about">
+        <summary>How this works and its limits</summary>
+        <p>For each 240 m square we know, from 9 years of Sentinel-1 radar images, how often it
+          was under water at each river level at Neamatighat. Each day's chance combines that
+          history with the GloFAS river-flow forecast (all ensemble members).</p>
+        <p>Tested end to end on 2017–2023 floods (forecasts issued 1–7 days before a satellite
+          pass): the flooded area was within about ×1.3–1.7 of what the satellite saw for days
+          1–3, and ×1.5–1.8 for days 4–7, far better than assuming today's situation continues.
+          Days 4–7 are marked <em>indicative</em>.</p>
+        <p>Tested on 2023–2025: it predicts <em>how much</em> land floods well, but
+          <em>exactly where</em> only roughly, and it under-estimates the very largest floods by
+          about half. Local rain (7-day totals per sub-basin) is shown for context but is not used in the chances: adding it did not improve the 2023–2025 test. Coverage: all of Majuli, almost all of Lakhimpur, but only about a fifth of Dhemaji district (its southern part along the Brahmaputra); the rest of Dhemaji, including Jonai, is outside the satellite tracks and area used so far.</p>
+        <p class="muted">Data: OPERA RTC-S1 (NASA/ASF), GloFAS v4 (Copernicus EMS, via Open-Meteo),
+          GHS-POP (JRC), ESA WorldCover 2021 (CC BY 4.0), HydroBASINS, GPM IMERG (NASA), geoBoundaries, Open-Meteo, map data © OpenStreetMap contributors, satellite photo: Sentinel-2 cloudless 2023 by EOX (CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data).</p>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="site-foot">Questions, ideas or interested in this project? Contact <a href="mailto:priyanuj.bx5@gmail.com">priyanuj.bx5@gmail.com</a></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
